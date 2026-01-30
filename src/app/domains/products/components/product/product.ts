@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'app-product',
@@ -7,5 +7,16 @@ import { Component } from '@angular/core';
   styleUrl: './product.css',
 })
 export class Product {
+
+  @Input({required: true}) img: string = '';
+  @Input({required: true}) price: number = 0;
+  @Input({required: true}) title: string = '';
+
+  @Output() addToCart = new EventEmitter();
+
+  addToCartHandler() {
+    console.log('Click from child');
+    this.addToCart.emit('Hola este es un msg desde el hijo' + this.title);
+  }
 
 }
