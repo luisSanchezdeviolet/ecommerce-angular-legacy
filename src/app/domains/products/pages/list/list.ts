@@ -13,6 +13,8 @@ import { Header } from '../../../shared/components/header/header';
 export class ListComponent {
 
   products = signal<Product[]>([]);
+  cart = signal<Product[]>([]);
+
 
   constructor() {
     const initProducts: Product[] = [
@@ -62,9 +64,8 @@ export class ListComponent {
     this.products.set(initProducts);
   }
 
-  fromChild(e: string) {
-    console.log('Estamos en el padre');
-    console.log(e)
+  addToCart(product: Product) {
+    this.cart.update(prevState => [...prevState, product])
   }
 
 }
