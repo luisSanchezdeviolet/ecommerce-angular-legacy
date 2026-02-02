@@ -1,8 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { Product as ProductComponent } from '../../components/product/product';
 import { Product } from '../../../shared/components/counter/models/product.model';
 import { NgFor } from '@angular/common';
 import { Header } from '../../../shared/components/header/header';
+import { CartService } from '../../../shared/services/cart';
 
 @Component({
   selector: 'app-list',
@@ -13,7 +14,8 @@ import { Header } from '../../../shared/components/header/header';
 export class ListComponent {
 
   products = signal<Product[]>([]);
-  cart = signal<Product[]>([]);
+  private cartService = inject(CartService);
+
 
 
   constructor() {
@@ -65,7 +67,7 @@ export class ListComponent {
   }
 
   addToCart(product: Product) {
-    this.cart.update(prevState => [...prevState, product])
+    this.cartService.addToCart(product);
   }
 
 }

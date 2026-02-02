@@ -1,7 +1,8 @@
-import { Component, Input, signal } from '@angular/core';
+import { Component, inject, Input, signal } from '@angular/core';
 import { Product } from '../counter/models/product.model';
 import { NgFor } from '@angular/common';
 import { SimpleChanges } from '@angular/core';
+import { CartService } from '../../services/cart';
 
 @Component({
   selector: 'app-header',
@@ -11,23 +12,13 @@ import { SimpleChanges } from '@angular/core';
 })
 export class Header {
   hideSideMenu = signal(true);
-  @Input({ required: true}) cart: Product[] = [];
-  total = signal(0);
-
-
-  ngOnChanges(changes: SimpleChanges): void {
-    const cart = changes['cart'];
-    if(cart) {
-      this.total.set(this.calcTotal());
-    }
-    
-  }
+  private cartService = inject(CartService);
+  cart = this.cartService.cart;
+  total = this.cartService.total;
 
   toogleSideMenu() {
     this.hideSideMenu.update(prevState => !prevState);
   }
 
-  calcTotal() {
-    return this.cart.reduce((total, product) => total + product.price, 0);
-  }
+  
 }
