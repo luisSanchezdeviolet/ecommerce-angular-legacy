@@ -1,0 +1,29 @@
+import { Component, signal } from '@angular/core';
+import { Counter } from "../../../shared/components/counter/counter";
+import { WaveAudio } from "../../components/wave-audio/wave-audio";
+
+@Component({
+  selector: 'app-about',
+  imports: [Counter, WaveAudio],
+  templateUrl: './about.html',
+  styleUrl: './about.css',
+})
+export class About {
+
+  duration = signal(1000);
+  msg = signal('Hola');
+
+
+  changeDuration(e: Event) {
+    const input = e.target as HTMLInputElement;
+    this.duration.set(input.valueAsNumber);
+    console.log(this.duration());
+  }
+
+  changeMsg(e: Event) {
+    const input = e.target as HTMLInputElement;
+    this.msg.set(input.value);
+  }
+  
+
+}
