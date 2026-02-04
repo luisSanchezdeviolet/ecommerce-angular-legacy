@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Product as Products } from '../../../shared/components/counter/models/product.model';
+import { UpperCasePipe, CurrencyPipe, DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-product',
-  imports: [],
+  imports: [UpperCasePipe, CurrencyPipe,DatePipe],
   templateUrl: './product.html',
   styleUrl: './product.css',
 })
