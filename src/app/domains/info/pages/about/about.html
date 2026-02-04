@@ -1,15 +1,17 @@
-<div class="px-10">
-    <h1 class="text-lg font-bold">About</h1>
-    <p class="text-sm">Lorem ipsum dolor sit <span highlight>amet consectetur adipisicing</span> elit. Optio suscipit eius id perferendis obcaecati animi eos distinctio, omnis vero doloremque debitis earum placeat ipsam? Commodi incidunt omnis fugiat praesentium suscipit.</p>
-    <p class="text-sm">Numero de clientes @if(duration() > 0) {
-        <p><app-counter [duration]="duration()" [msg]="msg()" /> </p>
-        }
-    </p>
+<div class="container mx-auto">
+    <app-header />
+
 
     <div>
-        <app-wave-audio audioUrl="audio.mp3" />
+        <h1 class="text-lg font-bold">About</h1>
+        <p class="text-sm">Lorem ipsum dolor sit <span highlight>amet consectetur adipisicing</span> elit. Optio suscipit eius id perferendis obcaecati animi eos distinctio, omnis vero doloremque debitis earum placeat ipsam? Commodi incidunt omnis fugiat praesentium suscipit.</p>
+        <p class="text-sm">Numero de clientes @if(duration() > 0) {
+            <p><app-counter [duration]="duration()" [msg]="msg()" /> </p>
+            }
+        </p>
+
+        <div>
+            <app-wave-audio audioUrl="audio.mp3" />
+        </div>
     </div>
 </div>
-
-
-
