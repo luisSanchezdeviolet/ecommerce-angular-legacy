@@ -3,11 +3,11 @@ import { Product } from '../counter/models/product.model';
 import { NgFor } from '@angular/common';
 import { SimpleChanges } from '@angular/core';
 import { CartService } from '../../services/cart';
-import { RouterLink } from "@angular/router";
+import { RouterLink, RouterLinkActive, RouterModule, RouterLinkWithHref } from "@angular/router";
 
 @Component({
   selector: 'app-header',
-  imports: [NgFor, RouterLink],
+  imports: [NgFor, RouterLink, RouterLinkActive, RouterModule, RouterLinkWithHref],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
