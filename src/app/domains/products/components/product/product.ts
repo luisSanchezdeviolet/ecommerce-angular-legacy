@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Product as Products } from '../../../shared/components/counter/models/product.model';
 import { UpperCasePipe, CurrencyPipe, DatePipe } from '@angular/common';
+import { ReversePipe } from '@shared/pipes/reverse-pipe';
 
 @Component({
   selector: 'app-product',
-  imports: [UpperCasePipe, CurrencyPipe,DatePipe],
+  imports: [UpperCasePipe, CurrencyPipe,DatePipe, ReversePipe],
   templateUrl: './product.html',
   styleUrl: './product.css',
 })
