@@ -1,10 +1,10 @@
 import { Component, signal, inject } from '@angular/core';
-import { Product as ProductComponent } from '../../components/product/product';
-import { Product } from '../../../shared/components/counter/models/product.model';
+import { Product as ProductComponent } from '@products/components/product/product';
+import { Product } from '@shared/components/counter/models/product.model';
 import { NgFor } from '@angular/common';
-import { Header } from '../../../shared/components/header/header';
-import { CartService } from '../../../shared/services/cart';
-import { ProductService } from '../../../shared/services/product';
+import { Header } from '@shared/components/header/header';
+import { CartService } from '@shared/services/cart';
+import { ProductService } from '@shared/services/product';
 
 @Component({
   selector: 'app-list',
@@ -25,7 +25,7 @@ export class ListComponent {
         this.products.set(products);
       },
       error: () => {
-        
+
       }
     })
     
