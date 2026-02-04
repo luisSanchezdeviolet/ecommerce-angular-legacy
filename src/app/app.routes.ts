@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
 
-import {ListComponent} from './domains/products/pages/list/list';
-import { About } from './domains/info/pages/about/about';
+import {ListComponent} from '@products/pages/list/list';
+import { About } from '@info/pages/about/about';
+import { NotFound } from '@info/pages/not-found/not-found';
 
 
 export const routes: Routes = [
@@ -12,5 +13,9 @@ export const routes: Routes = [
     {
         path: 'about',
         component: About
+    },
+    {
+        path: '**',
+        component: NotFound
     }
 ];
