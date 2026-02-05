@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Product as Products } from '../../../shared/components/counter/models/product.model';
+import { Product as Products } from '../../../shared/models/product.model';
 import { UpperCasePipe, CurrencyPipe, DatePipe } from '@angular/common';
 import { ReversePipe } from '@shared/pipes/reverse-pipe';
 import { TimeAgoPipe } from '@shared/pipes/time-ago-pipe';

@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Product } from '../components/counter/models/product.model';
+import { Product } from '../models/product.model';
 import { computed } from '@angular/core';
 
 @Injectable({

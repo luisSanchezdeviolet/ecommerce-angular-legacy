@@ -1,5 +1,5 @@
 import { Component, inject, Input, signal } from '@angular/core';
-import { Product } from '../counter/models/product.model';
+import { Product } from '../../models/product.model';
 import { NgFor } from '@angular/common';
 import { SimpleChanges } from '@angular/core';
 import { CartService } from '../../services/cart';

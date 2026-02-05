@@ -1,6 +1,6 @@
 import { Component, signal, inject } from '@angular/core';
 import { Product as ProductComponent } from '@products/components/product/product';
-import { Product } from '@shared/components/counter/models/product.model';
+import { Product } from '@shared/models/product.model';
 import { NgFor } from '@angular/common';
 import { Header } from '@shared/components/header/header';
 import { CartService } from '@shared/services/cart';
