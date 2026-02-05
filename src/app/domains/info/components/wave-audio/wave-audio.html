@@ -1,8 +1,11 @@
 <div>
-    <div #wave></div>
-    <button (click)="playPause()">
-        <span *ngIf="isPlaying(); else elseBlock">pause</span>
+  <div #wave></div>
+  <button (click)="playPause()">
+    @if (isPlaying()) {
+      <span>pause</span>
+    } @else {
+      Play
+    }
 
-        <ng-template #elseBlock>Play</ng-template>
-    </button>
+  </button>
 </div>

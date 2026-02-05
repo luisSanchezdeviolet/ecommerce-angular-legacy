@@ -2,13 +2,13 @@ import { Component, inject, Input, signal } from '@angular/core';
 import { Product } from '@shared/models/product.model';
 import { ProductService } from '@shared/services/product';
 import { UpperCasePipe } from '@angular/common';
-import { NgFor } from '@angular/common';
+
 import { CurrencyPipe } from '@angular/common';
 import { CartService } from '@shared/services/cart';
 
 @Component({
   selector: 'app-product-detail',
-  imports: [UpperCasePipe, NgFor, CurrencyPipe],
+  imports: [UpperCasePipe, CurrencyPipe],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.css',
 })

@@ -1,13 +1,13 @@
 import { Component, inject, Input, signal } from '@angular/core';
 import { Product } from '../../models/product.model';
-import { NgFor } from '@angular/common';
+
 import { SimpleChanges } from '@angular/core';
 import { CartService } from '../../services/cart';
 import { RouterLink, RouterLinkActive, RouterModule, RouterLinkWithHref } from "@angular/router";
 
 @Component({
   selector: 'app-header',
-  imports: [NgFor, RouterLink, RouterLinkActive, RouterModule, RouterLinkWithHref],
+  imports: [RouterLink, RouterLinkActive, RouterModule, RouterLinkWithHref],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })

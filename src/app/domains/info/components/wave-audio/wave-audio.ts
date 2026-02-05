@@ -1,11 +1,11 @@
 import { Component, ElementRef, Input, signal, ViewChild } from '@angular/core';
-import { NgIf } from '@angular/common';
+
 
 import WaveSurfer from 'wavesurfer.js'
 
 @Component({
   selector: 'app-wave-audio',
-  imports: [NgIf],
+  imports: [],
   templateUrl: './wave-audio.html',
   styleUrl: './wave-audio.css',
 })
