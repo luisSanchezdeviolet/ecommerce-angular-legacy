@@ -16,7 +16,7 @@ import { RouterLink } from "@angular/router";
   templateUrl: './list.html',
   styleUrl: './list.css',
 })
-export class ListComponent {
+export default class ListComponent {
 
   products = signal<Product[]>([]);
   categories = signal<Category[]>([]);
