@@ -1,4 +1,4 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, Input, SimpleChanges } from '@angular/core';
 import { Product as ProductComponent } from '@products/components/product/product';
 import { Product } from '@shared/models/product.model';
 import { NgFor } from '@angular/common';
@@ -7,10 +7,12 @@ import { CartService } from '@shared/services/cart';
 import { ProductService } from '@shared/services/product';
 import { CategoryService } from '@shared/services/category';
 import { Category } from '@shared/models/category.model';
+import { RouterLink } from "@angular/router";
+
 
 @Component({
   selector: 'app-list',
-  imports: [ProductComponent, NgFor],
+  imports: [ProductComponent, NgFor, RouterLink],
   templateUrl: './list.html',
   styleUrl: './list.css',
 })
@@ -21,12 +23,16 @@ export class ListComponent {
   private cartService = inject(CartService);
   private productService = inject(ProductService);
   private categoryServices = inject(CategoryService);
+  @Input() category_id?: string;
 
 
   ngOnInit(): void {
     
-    this.getProducts();
     this.getCategories();
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    this.getProducts();
   }
 
 
@@ -35,7 +41,7 @@ export class ListComponent {
   }
 
   private getProducts() {
-    this.productService.getProducts().subscribe({
+    this.productService.getProducts(this.category_id).subscribe({
       next: (products) => {
         this.products.set(products);
       },
